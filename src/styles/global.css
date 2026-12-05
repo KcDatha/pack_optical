@@ -231,11 +231,11 @@ footer.site b{color:#fff}footer.site a{color:#B9C9DB}
 .avatar{width:38px;height:38px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-weight:900;font-family:Manrope,system-ui,sans-serif;font-size:19px}
 .chat-head b{display:block;font-size:15px;color:#fff}.chat-head span{font-size:12.5px;opacity:.85}
 .chat-close{margin-left:auto;background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:10px;width:40px;cursor:pointer;font-size:18px}
-.chat-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.chat-msgs{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
 .msg{max-width:85%;padding:11px 14px;border-radius:16px;font-size:14.5px;line-height:1.5}
 .msg.bot{background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:4px}.msg.user{background:var(--teal);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}.msg .btn{margin-top:8px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;padding:10px 12px 0;background:var(--bg)}
-.chip{border:1.5px solid var(--teal);color:var(--teal);background:var(--surface);border-radius:999px;padding:8px 12px;font-weight:700;font-size:13px;cursor:pointer;min-height:38px}
+.chips{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:10px 12px 2px;background:var(--bg)}.chips::-webkit-scrollbar{display:none}.chat-panel.started .chips{display:none}
+.chip{flex:0 0 auto;border:1.5px solid var(--teal);color:var(--teal);background:var(--surface);border-radius:999px;padding:8px 12px;font-weight:700;font-size:13px;cursor:pointer;min-height:38px}
 .chat-input{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:var(--surface)}
 .chat-input input{flex:1;border:1.5px solid var(--line);border-radius:999px;padding:11px 15px;background:var(--bg);color:var(--ink)}
 .chat-input button{background:var(--navy);color:#fff;border:0;border-radius:999px;padding:0 17px;font-weight:800;cursor:pointer}

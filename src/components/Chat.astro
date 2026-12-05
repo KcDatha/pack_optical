@@ -13,6 +13,7 @@ import { CHIPS, GREETING } from '../lib/chat';
   const panel = document.getElementById('chatPanel')!, fab = document.getElementById('chatFab')!, msgs = document.getElementById('chatMsgs')!;
   const input = document.getElementById('chatText') as HTMLInputElement;
   let opener: HTMLElement | null = null;
+  let greeted = false;
   function add(kind: 'bot' | 'user', text: string, links: { label: string; href: string }[] = []) {
     const d = document.createElement('div'); d.className = 'msg ' + kind; d.textContent = text;
     links.forEach((l) => { const a = document.createElement('a'); a.className = 'btn btn-teal btn-sm'; a.href = l.href; a.textContent = l.label; if (/^https?:/.test(l.href)) { a.target = '_blank'; a.rel = 'noopener'; } d.append(document.createElement('br'), a); });
@@ -24,7 +25,7 @@ import { CHIPS, GREETING } from '../lib/chat';
     input.focus();
   }
   function close() { panel.classList.remove('open'); fab.setAttribute('aria-expanded', 'false'); opener?.focus(); }
-  function ask(text: string) { add('user', text); const r = reply(text); setTimeout(() => add('bot', r.text, r.links), 250); }
+  function ask(text: string) { panel.classList.add('started'); add('user', text); const r = reply(text); const greet = !greeted && text !== 'urgent' && !/emergency/i.test(r.text); greeted = true; setTimeout(() => add('bot', greet ? 'Hello, welcome to Pack Optical + Med Spa. ' + r.text : r.text, r.links), 250); }
   fab.addEventListener('click', () => (panel.classList.contains('open') ? close() : open()));
   document.getElementById('chatClose')!.addEventListener('click', close);
   document.querySelectorAll<HTMLElement>('[data-open-chat]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); open(b); }));
