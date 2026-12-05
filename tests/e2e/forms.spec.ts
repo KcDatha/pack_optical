@@ -59,12 +59,13 @@ test('PRIVACY: forms contain no health, insurance-ID or date-of-birth fields', a
   }
 });
 
-test('book and call buttons work: tel link correct on every page', async ({ page }) => {
+test('book and call buttons work: tel link correct on every page', async ({ page, isMobile }) => {
   for (const path of ['/', '/services/dry-eye-treatment/', '/visit/', '/book/', '/blog/']) {
     await page.goto(path);
     const hrefs = await page.locator('a[href^="tel:"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
     expect(hrefs.length).toBeGreaterThan(0); hrefs.forEach((h) => expect(h).toBe('tel:+18178316141'));
-    await expect(page.locator('header a[href="/book/"]').first()).toBeVisible();
+    // Olea mobile pill holds only logo + menu; the Book button lives in the bottom bar there.
+    await expect(page.locator(isMobile ? '.mobile-bar a.mb-book' : 'header a[href="/book/"]').first()).toBeVisible();
   }
 });
 
@@ -90,7 +91,7 @@ test('aesthetics page main CTA goes to Moxie, eye care pages to Weave, both with
 
 test('header, hero and mobile bar Book buttons still go to /book/', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('header a.btn-gold')).toHaveAttribute('href', '/book/');
-  await expect(page.locator('.hero-ctas a.btn-gold')).toHaveAttribute('href', '/book/');
+  await expect(page.locator('header a.btn-white')).toHaveAttribute('href', '/book/');
+  await expect(page.locator('.hero-ctas a.btn-white')).toHaveAttribute('href', '/book/');
   await expect(page.locator('.mobile-bar a.mb-book')).toHaveAttribute('href', '/book/');
 });

@@ -11,6 +11,7 @@ for (const path of ['/', '/services/dry-eye-treatment/']) {
 
 test('desktop header Order Contacts link points to SITE.contactsOrderUrl', async ({ page, isMobile }) => {
   test.skip(isMobile, 'header link is hidden on small screens; mobile menu entry is tested below');
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   const l = page.locator('header [data-order-contacts]');
   await expect(l).toBeVisible();
@@ -18,10 +19,11 @@ test('desktop header Order Contacts link points to SITE.contactsOrderUrl', async
   await expect(l).toHaveAttribute('target', '_blank'); await expect(l).toHaveAttribute('rel', /noopener/);
 });
 
-test('header stays stuck to the top on scroll', async ({ page }) => {
+test('floating pill nav stays near the top on scroll and adds no height', async ({ page }) => {
   await page.goto('/');
+  expect(await page.locator('header.site').evaluate((e) => e.getBoundingClientRect().height)).toBe(0);
   await page.evaluate(() => window.scrollTo(0, 1200));
-  await expect.poll(() => page.locator('header.site').evaluate((e) => Math.round(e.getBoundingClientRect().top))).toBe(0);
+  await expect.poll(() => page.locator('.pill-nav').evaluate((e) => Math.round(e.getBoundingClientRect().top))).toBeLessThan(30);
 });
 
 test('mobile menu opens, lists Patient Centre and Order Contacts, and closes', async ({ page, isMobile }) => {

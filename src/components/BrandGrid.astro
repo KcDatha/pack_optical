@@ -1,0 +1,34 @@
+---
+import demo from '../data/demo-data.json';
+// Filter groups are derived from the brand descriptors already in demo-data.json (no new claims).
+const groups: [string, RegExp][] = [
+  ['British', /British/], ['Italian', /Italian/], ['Sport & outdoor', /Sport|Outdoor/i], ['Flexible', /flexib|memory/i], ['Kids', /children|kid/i],
+];
+const sunglassBrands = ['Ray-Ban', 'Oakley', 'Michael Kors', 'Aspex'];
+const brands = demo.BRANDS.map((b, i) => ({
+  name: b[0], note: b[1], tags: groups.filter(([, re]) => re.test(b[1])).map(([g]) => g), sun: sunglassBrands.includes(b[0]), tone: ['lime', 'sage', 'warm'][i % 3],
+}));
+const filters = ['All', ...groups.map(([g]) => g).filter((g) => brands.some((b) => b.tags.includes(g)))];
+---
+<div class="filters" role="group" aria-label="Filter brands">
+  {filters.map((f, i) => <button type="button" class:list={['fpill', { on: i === 0 }]} data-filter={f} aria-pressed={i === 0 ? 'true' : 'false'}>{f}</button>)}
+</div>
+<div class="bgrid" id="brandGrid">
+  {brands.map((b) => (
+    <article class={`bcard tone-${b.tone}`} data-tags={b.tags.join('|')}>
+      <div class="bhead"><h3>{b.name}</h3>{b.sun && <span class="chip-offer">15% off sunglasses</span>}</div>
+      <p>{b.note}</p>
+    </article>
+  ))}
+</div>
+<script>
+  const grid = document.getElementById('brandGrid');
+  document.querySelectorAll<HTMLButtonElement>('.fpill').forEach((btn) => btn.addEventListener('click', () => {
+    const f = btn.dataset.filter!;
+    document.querySelectorAll('.fpill').forEach((b) => { b.classList.toggle('on', b === btn); b.setAttribute('aria-pressed', String(b === btn)); });
+    grid?.querySelectorAll<HTMLElement>('.bcard').forEach((c) => {
+      const match = f === 'All' || (c.dataset.tags || '').split('|').includes(f);
+      c.classList.toggle('dim', !match);
+    });
+  }));
+</script>

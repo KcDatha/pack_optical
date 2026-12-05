@@ -148,3 +148,11 @@ build 62 pages, astro check 0 errors, lint clean, Vitest 37/37, Playwright 384 p
 
 ### !! Bar NOT met: home Performance 96 (bar: no page below 98)
 Five more home runs on the final code: 97, 97, 97, 98, 98. LCP element is the hero image, LCP 2.4-2.6 s. This is not caused by this change: the previous commit (a5d1418) measured on the same machine at the same time gives 98, 96, 99, 98 (LCP 2.3-2.6 s), and earlier today the same page measured 98 with LCP 1.7-1.9 s, so this machine is currently slower or noisier. A single-run gate on home therefore cannot reliably clear 98 right now. Options for Guru: judge the bar on the median of 3 runs, or open a separate performance task (home CSS is 42 KB render-blocking, about 300 ms; hero image is already 43 KB).
+
+## Olea redesign, step 1: tokens, header, home page (2026-12-05)
+- Tokens (global.css, "OLEA SYSTEM" block): forest #26322A, sage #F3F2EE, lime #CCE09A, lime wash #E8EFD0, pill #F7F6F4, heading #1A1F1B, body #5A5F5B, hairline #E5E4DF. Muted labels use #6B706C (not #8A8A85) so they pass AA contrast. Amber only on stars, salmon only on the 15% offer chip. Dark mode uses the same tokens (bg #151C17).
+- Manrope weight 300 headlines (Montserrat removed). Eyebrow system `// LABEL [ 0n ]` via SectionHead. Pill buttons with arrow chip, flat 24px cards, no shadows except the nav pill. Max width 1280px.
+- Floating pill header (adds no height; phone text link hidden under 1240px, Order Contacts shown from 1380px, both stay in the mobile menu and footer). Logo badge recolored to forest.
+- Home rebuilt: full-screen hero, About bento (today-at-the-clinic card moved here), featured Dry Eye band, expanding service panels (plus the all-services link list and the Morpheus8 compare tool), filterable brand cards, patient stories band, FAQ accordion and photo CTA, blog, visit and hours, forest CTA, footer with giant PACK wordmark.
+- FAQ text moved to src/data/faqs.ts (shared by home and /visit/, unchanged). BrandGrid filters are derived from the existing brand descriptors (British, Italian, Sport & outdoor, Flexible, Kids).
+- Gate: chromium + Android project pass; Lighthouse home/dry eye/aesthetics/blog/book all 100. WebKit and iPhone projects NOT run (disk full, WebKit could not be reinstalled).

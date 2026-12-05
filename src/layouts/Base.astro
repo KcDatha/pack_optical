@@ -49,12 +49,12 @@ const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
     <meta name="geo.region" content="US-TX" /><meta name="geo.placename" content="Fort Worth" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link id="gfonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" media="print" />
+    <link id="gfonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" media="print" />
     <script is:inline src="/fonts.js" defer></script>
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" /></noscript>
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" /></noscript>
     {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   </head>
-  <body>
+  <body class={path === '/' ? 'home' : 'inner'}>
     <a class="skip" href="#top">Skip to content</a>
     {noindex && reviewPending && <div class="review-banner" role="note">Staging draft: this page's medical content is pending doctor review and is not yet approved for publication.</div>}
     <Header path={path} />

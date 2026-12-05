@@ -1,0 +1,4 @@
+---
+const { label, n, dark = false } = Astro.props as { label: string; n: string; dark?: boolean };
+---
+<div class:list={['ey', { dark }]}><span>// {label}</span><span aria-hidden="true">[ {n} ]</span></div>
