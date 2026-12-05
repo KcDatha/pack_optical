@@ -28,6 +28,6 @@ test('light and dark themes both render readable text (axe contrast covered in a
   for (const scheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: scheme }); await page.goto('/');
     const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-    expect(bg).toBe(scheme === 'dark' ? 'rgb(21, 28, 23)' : 'rgb(255, 255, 255)');
+    expect(bg).toBe(scheme === 'dark' ? 'rgb(17, 23, 18)' : 'rgb(255, 255, 255)');
   }
 });
