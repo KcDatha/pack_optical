@@ -1,6 +1,18 @@
 // Business facts: exactly as in BUILD_PLAN.md Facts section. Change here only.
 export const SITE = {
   name: 'Pack Optical + Med Spa',
+  // HERO VIDEO SLOT. Empty strings = photo mode (how the site ships). When the client video arrives, put the
+  // compressed files in public/videos/ and fill both paths, e.g. { webm: '/videos/hero.webm', mp4: '/videos/hero.mp4' }.
+  // The hero photo stays as poster and fallback. Muted, looping, no controls; paused off screen and under reduced motion.
+  // Client brief for the video: landscape, 1920x1080 or higher, tripod or gimbal, steady; 10-15 s of one continuous action
+  // in the exam room or at the frames wall, well lit, nobody looking at the camera; first and last second visually
+  // similar so the loop cuts cleanly; no audio needed (it never plays); patient faces only with written consent (staff and
+  // the space are safest); deliver the original as shot, web compression to WebM + MP4 (target under 3 MB total) happens here.
+  // HERO_VIDEO_WEBM / HERO_VIDEO_MP4 env vars override these at build time (used only by the e2e video-mode test).
+  heroVideo: {
+    webm: (typeof process !== 'undefined' && process.env?.HERO_VIDEO_WEBM) || '',
+    mp4: (typeof process !== 'undefined' && process.env?.HERO_VIDEO_MP4) || '',
+  },
   url: 'https://packoptical.com',
   address: { street: '1217 Oak Knoll Drive', city: 'Fort Worth', region: 'TX', zip: '76117', country: 'US' },
   addressLine: '1217 Oak Knoll Drive, Fort Worth, TX 76117',

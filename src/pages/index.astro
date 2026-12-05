@@ -1,11 +1,14 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { SITE, SERVICE_SLUGS } from '../data/site';
 import { practiceSchema } from '../lib/schema';
 import { allPosts } from '../lib/blog';
 const posts = await allPosts();
 import hero1 from '../assets/hero-1.webp';
+const heroPoster = await getImage({ src: hero1, width: 1600, quality: 70 });
+const hv = SITE.heroVideo;
+const hasHeroVideo = Boolean(hv.webm || hv.mp4);
 import hero2 from '../assets/hero-2.jpg';
 import building from '../assets/building.jpg';
 import eyewear from '../assets/eyewear.webp';
@@ -33,6 +36,12 @@ const schema = practiceSchema();
 <Base title={title} description={description} path="/" schema={schema}>
 <section class="olea-hero">
   <Image class="hero-img" src={hero1} alt="" widths={[640, 1024, 1600, 1920]} sizes="100vw" loading="eager" fetchpriority="high" quality={70} />
+  {hasHeroVideo && (
+    <video id="heroVideo" class="hero-video" autoplay muted loop playsinline preload="metadata" poster={heroPoster.src} aria-hidden="true" tabindex="-1">
+      {hv.webm && <source src={hv.webm} type="video/webm" />}
+      {hv.mp4 && <source src={hv.mp4} type="video/mp4" />}
+    </video>
+  )}
   <div class="hero-scrim"></div>
   <div class="hero-pad">
     <p class="hero-badge"><i></i>Eye care and med spa, Fort Worth · Est. {SITE.founded}</p>
@@ -189,6 +198,22 @@ const schema = practiceSchema();
 </div></section>
 
 <script>
+{
+  const v = document.getElementById('heroVideo') as HTMLVideoElement | null;
+  if (v) {
+    const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    v.addEventListener('playing', () => { if (!rm) v.classList.add('on'); });
+    v.addEventListener('error', () => { v.classList.remove('on'); v.pause(); }, true);
+    if (rm) { v.pause(); }
+    else {
+      let inView = true;
+      const go = () => { if (inView && !document.hidden) v.play().catch(() => {}); else v.pause(); };
+      new IntersectionObserver((es) => { inView = es[es.length - 1].isIntersecting; go(); }, { threshold: 0.1 }).observe(v);
+      document.addEventListener('visibilitychange', go);
+    }
+  }
+}
+
   const w = document.getElementById('baWrap');
   if (w) {
     const set = (p: number) => {
