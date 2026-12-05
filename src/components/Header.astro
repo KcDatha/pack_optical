@@ -2,7 +2,8 @@
 import { SITE, NAV, SERVICE_SLUGS } from '../data/site';
 import demo from '../data/demo-data.json';
 const { path } = Astro.props as { path: string };
-const active = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+const current = NAV.filter((n) => (n.href === '/' ? path === '/' : path.startsWith(n.href))).sort((a, b) => b.href.length - a.href.length)[0]?.href;
+const active = (href: string) => href === current;
 const mobileLinks = [
   ['Home', '/'], ['Our Practice & Team', '/our-practice/'], ['All Services', '/services/'],
   ...demo.HUB.filter((h) => SERVICE_SLUGS[h[0]]).map((h) => [h[1], `/services/${SERVICE_SLUGS[h[0]]}/`]),

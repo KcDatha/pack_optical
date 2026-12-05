@@ -38,3 +38,15 @@ test('mobile menu opens, lists Patient Centre and Order Contacts, and closes', a
   await expect(nav.locator('a[href="/services/"]')).not.toHaveAttribute('target', '_blank');
   await btn.click(); await expect(nav).toBeHidden(); await expect(btn).toHaveAttribute('aria-expanded', 'false');
 });
+
+for (const [path, label] of [['/services/dry-eye-treatment/', 'Dry Eye'], ['/services/aesthetics-med-spa/', 'Aesthetics'], ['/services/', 'Services'], ['/blog/', 'Blog']] as const) {
+  test(`exactly one active nav item on ${path}`, async ({ page, isMobile }) => {
+    test.skip(isMobile, 'desktop nav is hidden on small screens');
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(path);
+    const cur = page.locator('header nav.main [aria-current="page"]');
+    await expect(cur).toHaveCount(1);
+    await expect(cur).toHaveText(label);
+    await expect(page.locator('header nav.main a.active')).toHaveCount(1);
+  });
+}

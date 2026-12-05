@@ -553,3 +553,7 @@ footer.site .fbrand img{height:44px;width:auto}footer.site .fbrand p{margin:0;fo
 @media(max-width:860px){footer.site{padding-bottom:96px}}
 /* muted #6B706C is 4.09:1 on bone (fails AA): body text on bone uses ink, labels keep muted on white/pill/sage */
 .scard p,.compare-card .ey-s,.bone-card .ey-s{color:var(--ink)}
+/* hero corner label clears the fixed chat button (56px + 20px right + gap) */
+@media(min-width:961px){.hero-pad{padding-right:max(clamp(20px,5vw,80px),96px)}}
+/* below 961px the bottom bar covers the hero foot: hide only the corner label */
+@media(max-width:960px){.hero-loc{display:none}}
