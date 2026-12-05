@@ -18,8 +18,6 @@ import BrandGrid from '../components/BrandGrid.astro';
 import { faqs } from '../data/faqs';
 import demo from '../data/demo-data.json';
 import dryEye from '../assets/dry-eye.webp';
-import after from '../assets/morpheus-after.webp';
-import before from '../assets/morpheus-before.webp';
 
 const title = 'Optometrist Fort Worth, TX | Pack Optical + Med Spa';
 const description = 'Family-owned optometrist and optical store in Fort Worth, TX since 1951. Eye exams, dry eye clinic, contacts, 300+ frames and med spa. Call 817-831-6141.';
@@ -114,17 +112,6 @@ const schema = practiceSchema();
   </div>
   <ul class="tags all-svc" aria-label="All services">{allServices.map((h) => <li><a href={`/services/${SERVICE_SLUGS[h[0]]}/`}>{h[1]}</a></li>)}</ul>
 
-  <div class="compare-card">
-    <p class="ey-s">Morpheus8 — see the difference</p><h3>Drag to compare</h3>
-    <p class="sub">This interactive preview uses a single treatment photo with a filter to illustrate the comparison — it is not a patient’s before-and-after. Your consultation includes an honest assessment of the results Morpheus8 can achieve for your skin.</p>
-    <div class="ba-wrap" id="baWrap" style="--pos:50%" role="slider" aria-label="Before and after comparison slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
-      <Image class="ba-after" src={after} alt="After Morpheus8 treatment — refreshed, radiant skin at Pack Optical Med Spa" widths={[640, 1100]} sizes="(max-width:1280px) 100vw, 1100px" loading="lazy" />
-      <Image class="ba-before" src={before} alt="" aria-hidden="true" widths={[640, 1100]} sizes="(max-width:1280px) 100vw, 1100px" loading="lazy" />
-      <span class="ba-label" style="left:14px">Before*</span><span class="ba-label" style="right:14px">After*</span>
-      <div class="ba-handle"><div class="ba-knob">↔</div></div>
-    </div>
-    <p class="cta-row"><a class="plink" href="/services/aesthetics-med-spa/">How Morpheus8 works</a><a class="plink" href="/book/">Book a consultation</a></p>
-  </div>
 </div></section>
 
 <section class="block" style="padding-top:0"><div class="wrap">
@@ -213,25 +200,6 @@ const schema = practiceSchema();
     }
   }
 }
-
-  const w = document.getElementById('baWrap');
-  if (w) {
-    const set = (p: number) => {
-      p = Math.max(0, Math.min(100, p));
-      w.style.setProperty('--pos', p + '%');
-      w.setAttribute('aria-valuenow', String(Math.round(p)));
-    };
-    const move = (x: number) => { const r = w.getBoundingClientRect(); set(((x - r.left) / r.width) * 100); };
-    let drag = false;
-    w.addEventListener('pointerdown', (e) => { drag = true; w.setPointerCapture(e.pointerId); move(e.clientX); });
-    w.addEventListener('pointermove', (e) => { if (drag) move(e.clientX); });
-    w.addEventListener('pointerup', () => { drag = false; });
-    w.addEventListener('keydown', (e) => {
-      const v = Number(w.getAttribute('aria-valuenow'));
-      if (e.key === 'ArrowLeft') set(v - 5);
-      if (e.key === 'ArrowRight') set(v + 5);
-    });
-  }
 
   // Expanding service panels
   const panels = document.querySelectorAll<HTMLElement>('#panels .panel');

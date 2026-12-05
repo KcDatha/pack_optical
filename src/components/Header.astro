@@ -20,13 +20,11 @@ const mobileLinks = [
     </nav>
     <div class="head-actions">
       <a class="phone-link" href={SITE.contactsOrderUrl} target="_blank" rel="noopener" data-order-contacts>Order Contacts</a>
-      <a class="phone-link" data-phone href={`tel:${SITE.phoneTel}`}>{SITE.phone}</a>
       <a class="btn btn-white btn-sm" href="/book/">Book Appointment</a>
       <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav"><span></span><span></span><span></span></button>
     </div>
     <div class="mobile-nav" id="mobileNav">
       {mobileLinks.map(([l, h]) => h.startsWith('http') ? <a href={h} target="_blank" rel="noopener">{l} ↗</a> : <a href={h}>{l}</a>)}
-      <a class="mobile-phone" href={`tel:${SITE.phoneTel}`}>Call {SITE.phone}</a>
     </div>
   </div>
 </header>
